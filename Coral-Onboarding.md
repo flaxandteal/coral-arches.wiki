@@ -1,3 +1,34 @@
+# Coral
+The Historic Environment Division (HED) records, protects, conserves and
+ promotes Northern Ireland’s historic environment and has gathered a
+wealth of information for present and future generations to use and
+enjoy. This information is publicly accessible through The Historic
+Environment Record of Northern Ireland (HERoNI).
+
+However a lot of data is done using paper forms or with inconsistant data collection methods.
+
+Coral aims to use Arches to collate data in one place for all the teams across the country.  
+Currently, everyone enters data differently and this process is to streamline processes while maintaining shareability of the data.
+
+Phase 1 of Coral was the data intake. This involved uploading and mapping the data.
+
+Mapping is structuring them. e.g
+
+[Site] ----has location--->[Place]---is identified by---->[SpatialCo-ordinates]
+
+The second phase is to do with their processes to capture their surveys and what type of information they store.
+
+This page aims to provide information for people onboarding to Coral during phase 2.  
+
+The main knowledge required for data capture within arches is knowledge of:  
+- Resource Models (graphs)
+- Cards (nodegroups)
+- Widgets (nodes)
+- Tiles (data)
+- Workflows  
+
+There should also be some information on setting up and commands/scripts that will be needed to develop during phase 2.
+
 ## Resource Models (Graphs)
 
 Resource Models are how we group our data into types.  

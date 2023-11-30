@@ -392,6 +392,48 @@ In coral, we have created another commonly used card which inherits from default
 ```
 
 #### workstepclass
+By default arches sets quite a large fixed size for each card. If you are putting lots of cards into a step you will want to prevent this.  
+To do this we created out own CSS override.
+
+```css
+/** coral-arches/coral/coral/media/css/project.css */
+/**
+ * Custom CSS Overrides by F&T
+ */
+
+.workflow-form-component {
+  height: min-content;
+}
+```
+
+We can then use this as the workflowstepclass paramater.
+
+```javascript
+  {
+    title: 'Archive Source Creation',
+    name: 'app-creation-step',
+    required: false,
+    workflowstepclass: 'workflow-form-component', // here
+    layoutSections: [
+      {
+        componentConfigs: [
+          {
+            componentName: 'default-card-util',
+            uniqueInstanceName: 'source-creation',
+            tilesManaged: 'one',
+            parameters: {
+              graphid: 'b07cfa6f-894d-11ea-82aa-f875a44e0e11',
+              nodegroupid: '3001afdf-b46a-11ea-a528-f875a44e0e11',
+              resourceid: "['init-step']['app-id'][0]['resourceid']['resourceInstanceId']",
+              parenttileid: "['app-details-step']['archive-holding'][0]['tileId']"
+            }
+          }
+        ]
+      }
+    ]
+  },
+```  
+It's possible we will create more overrides in the same way as development continues.  
 
 ### Advanced Initial Steps
 

@@ -435,6 +435,146 @@ We can then use this as the workflowstepclass paramater.
 ```  
 It's possible we will create more overrides in the same way as development continues.  
 
+### Editable Workflows
+
+Since HED have processes which span for months or potentially years, they need to be able to re-enter workflows.  
+This is not a core functionality in Arches. Arches treats workflows as individual processes so 'create new licence' and 'edit existing licence' or 'add correspondence record' would be seperate workflows acting on the same resource. HED felt this would be confusing and wanted a main workflow for the entire process and we have had to implement a custom way of achieving this.
+
+The typical process for a workflow is as follows:
+-1 A workflow is prepared for the user, selecting the cards needed from any resource model required.
+-2 The user completes the workflow and the data for each card is saved as a tile
+-3 The tiles are then taken from the workflow and reorganised back into resource instance(s) in the same structure as their respective resource models and stored as normal (in their filing cabinet to continue the analagy)
+
+![](image/workflow-notes/Screenshot%20from%202023-11-30%2014-10-57.png)
+
+The workflow only exists while people are using it.
+
+We need to be able to select a resource instance and have our workflow work out which tiles came from which section of the workflow.  
+This is complicated by the fact that a workflow might use the same card in multiple places. For example in the licensing workflow External Cross Reference is used for CM ref, SMR, Planning Reference etc. The workflow renders that card multiple times but prefils the 'type' node to differentiate them.
+
+```javascript
+// coral-arches/coral/coral/media/js/views/components/plugins/archive-catalog-workflow.js
+define([
+  'knockout',
+  'arches',
+  'viewmodels/editable-workflow', // we changed the viewmodel
+  'templates/views/components/plugins/default-workflow.htm',
+], function (ko, arches, EditableWorkflow, workflowTemplate) {
+  return ko.components.register('archive-catalog-workflow', {
+    viewModel: function (params) {
+      this.componentName = 'archive-catalog-workflow';
+      this.stepConfig = [
+        ...
+      ];
+
+      this.safeArrayAccesses = ['resourceInstanceId', 'tileId']; // and declare which values are needed to determine the correct cards to load tiles into
+
+      EditableWorkflow.apply(this, [params]);
+
+      this.quitUrl = arches.urls.plugin('init-workflow');
+    },
+    template: workflowTemplate
+  });
+});
+```
+
+For this workflow, making it editable is relatively simple. We only need the resource id and tile id to figure out the correct place to display the tiles.  
+We write the logic for how the workflow should find archive specific data in edit-workflow.js
+
+```javascript
+// coral-arches/coral/coral/media/js/views/components/plugins/edit-workflow.js
+this.loadArchiveData = async (archiveResourceId) => {
+  const archiveTiles = await this.fetchTileData(archiveResourceId);
+  componentData = {};
+  this.resourceName(
+    this.getNameFromNodeId(archiveTiles, '145f961b-9ad2-11ea-bf90-f875a44e0e11') // an extra bit of logic just for finding the tile that names the resource
+  );
+  archiveTiles.forEach((tile) => {
+    componentData[tile.nodegroup] = {
+      value: JSON.stringify({
+        tileData: koMapping.toJSON(tile.data),
+        resourceInstanceId: tile.resourceinstance,
+        tileId: tile.tileid,
+        nodegroupId: tile.nodegroup
+      })
+    };
+  });
+  return componentData;
+};
+```
+
+There is an additional step in registering an editable workflow.  
+We must register it as an editable workflow in the edit-workflow.json
+
+```json
+# coral-arches/coral/coral/plugins/edit-workflow.json
+{
+  "pluginid": "90d00be6-c447-4fef-8b98-cf0579fb4a65",
+  "name": "Edit Workflow",
+  "icon": "fa fa-edit",
+  "component": "views/components/plugins/edit-workflow",
+  "componentname": "edit-workflow",
+  "config": {
+    "show": false,
+    "editableWorkflows": [
+      ...
+      {
+        "slug": "archive-catalog-workflow",
+        "name": "Archive and Cataloguing",
+        "graphId": "b07cfa6f-894d-11ea-82aa-f875a44e0e11",
+        "setupFunction": "loadArchiveData" // this is the function from the code-block above
+      },
+      ...
+    ]
+  },
+  "slug": "edit-workflow",
+  "sortorder": 0
+}
+```
+
+and then update init-step.json in the following way:
+
+```json
+coral-arches/coral/coral/plugins/init-workflow.json
+{
+  "pluginid": "49507fb0-89c6-47b7-b506-9b2b29a3b8d8",
+  "name": "Workflows",
+  "icon": "fa fa-play-circle",
+  "component": "views/components/plugins/init-workflow",
+  "componentname": "init-workflow",
+  "config": {
+    "unusedArchesWorkflows": [
+      ...
+      {
+        "workflowid": "7089fecd-c110-4b03-bbff-5f3cc78a92b8",
+        "slug": "edit-workflow?workflow-slug=archive-catalog-workflow", // notice that the slug is for edit-workflow with the selected workflow slug as a query string.
+        "name": "Archive Cataloguing",
+        "icon": "fa fa-file-text",
+        "bgColor": "#689480",
+        "circleColor": "#79b59a",
+        "desc": "A workflow for Archive Sources and Cataloguing"
+      },
+      ...
+    ],
+    "show": true
+  },
+  "slug": "init-workflow",
+  "sortorder": 0
+}
+```
+
+Both the init-workflow and the edit-workflow plugins will need updated for this to work.
+
+```bash
+djmang plugin update --source coral/plugins/init-workflow.json
+
+djmang plugin update --source coral/plugins/edit-workflow.json
+```
+
+and now we should see this screen when we enter the archive cataloguing workflow  
+
+![Screenshot from 2023-11-30 14-54-56](https://github.com/flaxandteal/coral-arches/assets/104827559/108f756a-15f6-44b2-8aed-32c2d690a197)
+
 ### Advanced Initial Steps
 
 ## custom components

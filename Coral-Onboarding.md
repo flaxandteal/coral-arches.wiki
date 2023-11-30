@@ -434,8 +434,71 @@ We can then use this as the workflowstepclass paramater.
   },
 ```  
 It's possible we will create more overrides in the same way as development continues.  
+#### Registering Workflows
 
-### Editable Workflows
+Once you've completed the workflow you need to register it before user's can access it.
+
+```json
+# coral-arches/coral/coral/plugins/archive-catalog-workflow.json
+{
+  "pluginid": "7089fecd-c110-4b03-bbff-5f3cc78a92b8", // it will create it's own if this is not provided
+  "name": "Archive Cataloguing",
+  "icon": "fa fa-check",
+  "component": "views/components/plugins/archive-catalog-workflow",
+  "componentname": "archive-catalog-workflow",
+  "config": {
+    "show": false
+  },
+  "slug": "archive-catalog-workflow",
+  "sortorder": 0
+}
+```
+
+This is done via the django script manage.py  
+djmang is a useful script see ([link](#cli-util)) which runs manage.py in the container from your local machine.
+
+```bash
+djmang plugin register --source coral/plugins/archive-catalog-workflow.json
+```
+
+If you want the workflow to appear on the workflow selection screen you will also need to add it to init-workflow.json
+
+```json
+# coral-arches/coral/coral/plugins/init-workflow.json
+{
+  "pluginid": "49507fb0-89c6-47b7-b506-9b2b29a3b8d8",
+  "name": "Workflows",
+  "icon": "fa fa-play-circle",
+  "component": "views/components/plugins/init-workflow",
+  "componentname": "init-workflow",
+  "config": {
+    "unusedArchesWorkflows": [
+      ...
+      {
+        "workflowid": "7089fecd-c110-4b03-bbff-5f3cc78a92b8",
+        "slug": "archive-catalog-workflow",
+        "name": "Archive Cataloguing",
+        "icon": "fa fa-file-text",
+        "bgColor": "#689480",
+        "circleColor": "#79b59a",
+        "desc": "A workflow for Archive Sources and Cataloguing"
+      },
+      ...
+    ],
+    "show": true
+  },
+  "slug": "init-workflow",
+  "sortorder": 0
+}
+```
+
+and update the init-workflow
+
+```bash
+djmang plugin update --source coral/plugins/init-workflow.json
+```  
+
+#### Editable Workflows
 
 Since HED have processes which span for months or potentially years, they need to be able to re-enter workflows.  
 This is not a core functionality in Arches. Arches treats workflows as individual processes so 'create new licence' and 'edit existing licence' or 'add correspondence record' would be seperate workflows acting on the same resource. HED felt this would be confusing and wanted a main workflow for the entire process and we have had to implement a custom way of achieving this.

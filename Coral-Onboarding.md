@@ -498,7 +498,7 @@ and update the init-workflow
 djmang plugin update --source coral/plugins/init-workflow.json
 ```  
 
-#### Editable Workflows
+### Editable Workflows
 
 Since HED have processes which span for months or potentially years, they need to be able to re-enter workflows.  
 This is not a core functionality in Arches. Arches treats workflows as individual processes so 'create new licence' and 'edit existing licence' or 'add correspondence record' would be seperate workflows acting on the same resource. HED felt this would be confusing and wanted a main workflow for the entire process and we have had to implement a custom way of achieving this.
@@ -506,14 +506,14 @@ This is not a core functionality in Arches. Arches treats workflows as individua
 The typical process for a workflow is as follows:
 -1 A workflow is prepared for the user, selecting the cards needed from any resource model required.
 -2 The user completes the workflow and the data for each card is saved as a tile
--3 The tiles are then taken from the workflow and reorganised back into resource instance(s) in the same structure as their respective resource models and stored as normal (in their filing cabinet to continue the analagy)
+-3 The tiles are then taken from the workflow and reorganised back into resource instance(s) in the same structure as their respective resource models and stored as normal (in their filing cabinet to continue the analogy)
 
-![](image/workflow-notes/Screenshot%20from%202023-11-30%2014-10-57.png)
+![Screenshot from 2023-11-30 14-10-57](https://github.com/flaxandteal/coral-arches/assets/104827559/039adfa2-9ba3-4570-b9a2-b8c508422dcf)
 
 The workflow only exists while people are using it.
 
 We need to be able to select a resource instance and have our workflow work out which tiles came from which section of the workflow.  
-This is complicated by the fact that a workflow might use the same card in multiple places. For example in the licensing workflow External Cross Reference is used for CM ref, SMR, Planning Reference etc. The workflow renders that card multiple times but prefils the 'type' node to differentiate them.
+This is complicated by the fact that a workflow might use the same card in multiple places. For example in the licensing workflow External Cross Reference is used for CM ref, SMR, Planning Reference etc. The workflow renders that card multiple times but prefills the 'type' node to differentiate them.
 
 ```javascript
 // coral-arches/coral/coral/media/js/views/components/plugins/archive-catalog-workflow.js

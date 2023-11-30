@@ -640,16 +640,214 @@ and now we should see this screen when we enter the archive cataloguing workflow
 
 ### Advanced Initial Steps
 
-## custom components
+Todo
 
-### related-document-upload
+### custom components
+
+Todo
+
+#### related-document-upload
+
+Todo
+
+### custom steps
+
+Todo
+
+### custom templates
+
+Todo
 
 ## Useful Scripts
 
-### graph-component-export endpoint
-
-### create-workflow script
+There are a number of useful scripts which will help to speed up your productivity.
 
 ### cli util
 
-### djmang coral reload
+this provides a list of useful alias's to speed up setting up, rebuilding the webpack, making local changes to the arches_1 container and finding uuid's
+
+```
+# coral-arches/cli_util.sh
+alias rbwebpack="rm -f log && docker exec -ti coral-arches_arches_1 /bin/sh -c '. ../ENV/bin/activate; cd coral; DJANGO_MODE=DEV NODE_PATH=./media/node_modules NODE_OPTIONS=--max_old_space_size=8192 node --inspect ./media/node_modules/.bin/webpack --config webpack/webpack.config.dev.js'"
+alias rbwebpacklog="rm -f log && docker exec -ti coral-arches_arches_1 /bin/sh -c '. ../ENV/bin/activate; cd coral; DJANGO_MODE=DEV NODE_PATH=./media/node_modules NODE_OPTIONS=--max_old_space_size=8192 node --inspect ./media/node_modules/.bin/webpack --config webpack/webpack.config.dev.js' 2>&1 > log"
+
+alias djmang='docker exec -it coral-arches_arches_1 bash -c "source ../ENV/bin/activate && python manage.py \"\${0:-help}\" \"\$@\""'
+
+coralup_fn() {
+  # if [ ! -d "../docker-arches" ]; then
+  #   docker create --name arches_temp_container arches_coral
+  #   docker cp arches_temp_container:/web_root/arches ../docker-arches
+  #   docker rm arches_temp_container
+  # fi
+  docker-compose --env-file docker/env_file.env up
+}
+alias coralup=coralup_fn
+
+alias archesbash='docker exec -it coral-arches_arches_1 bash'
+
+# This command must be ran from the two repositorys, both folders should be visible
+archescopy_fn() {
+  docker cp ./$1 coral-arches_arches_1:/web_root/$1
+}
+alias archescopy=archescopy_fn
+
+# docker cp ./arches/arches/app/media/js/viewmodels/workflow-step.js coral-arches_arches_1:/web_root/arches/arches/app/media/js/viewmodels/workflow-step.js
+
+# Can be used to find things such as UUID's across the project
+coralfind_fn() {
+  find -path ./coral/coral/media/build -prune -o -type f -exec grep --color -n -E $1 {} + | cut -b 1-400
+}
+alias coralfind=coralfind_fn
+```
+
+You can load the aliases into your current terminal from the coral-arches directory with
+
+```bash
+source cli_util.sh
+# or
+. cli_util.sh
+```
+
+- **coralup**: starts all of the containers
+- **rbwebpack**: rebuilds the webpack (necessary after making changes to javascript code)
+- **djmang**: allows you to use manage.py commands in the arches_1 container's virtual environment from your local terminal
+- **archesbash**: enter the arches_1 container
+- **archescopy**: Replaces files in the arches container with your local version; useful for adding logs (must be done from the parent directory which contains coral-arches/ and arches/)
+- **coralfind**: a quick way to grep for words or uuids within the coral-arches directory
+
+#### djmang
+
+Some of the commonly used djmang commands are:
+
+- djmang [plugin | widget | card_component | fn] list: lists the currently registered pligins, widgets, cards, and functions resplectively
+- djmang [plugin | widget | card_component | fn] register
+- djmang [plugin | widget | card_component | fn] update
+- djmang [plugin | widget | card_component | fn] unregister  
+
+- djmang packages -o import_graphs [-s path_to_json_directory_or_file]  
+- djmang packages -o import_reference_data -s 'path_to_rdf_file' [-ow {'overwrite'|'ignore'}] [-st {'stage'|'keep'}]
+
+- djmang coral reload: compares the list of registered components to the files in coral-arches/ it will register files you have which are unregistered and unregister files when it can not find the component
+
+### scripts/
+
+Two of the scripts in this directory are for managing your arches deployment.
+
+- scripts/build_project.sh: rebuilds the docker containers
+- scripts/reset_db.sh: destroys and recreates your arches database. This takes around 30 minutes so should only be done if absolutely necessary
+
+#### create-workflow script
+
+```bash
+python3 scripts/generate_new_workflow.py new-workflow
+```
+
+This very handy python scripts will create the files needed for a workflow and update the init-workflow and edit-workflow steps.  
+The above command will genrate:
+
+```javascript
+// coral-arches/coral/coral/media/js/views/components/plugins/new-workflow.js
+define([
+  'knockout',
+  'arches',
+  'viewmodels/editable-workflow',
+  'templates/views/components/plugins/default-workflow.htm'
+], function (ko, arches, EditableWorkflow, workflowTemplate) {
+  return ko.components.register('new-workflow', {
+    viewModel: function (params) {
+      this.componentName = 'new-workflow';
+      this.stepConfig = [
+        {
+          title: 'Initialise Workflow',
+          name: 'init-step',
+          required: true,
+          layoutSections: [
+            {
+              componentConfigs: [
+                {
+                  componentName: 'default-card',
+                  uniqueInstanceName: 'app-id',
+                  tilesManaged: 'one',
+                  parameters: {
+                    graphid: '',
+                    nodegroupid: ''
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      EditableWorkflow.apply(this, [params]);
+
+      this.quitUrl = arches.urls.plugin('init-workflow');
+    },
+    template: workflowTemplate
+  });
+});
+```
+
+and
+
+```json
+# coral-arches/coral/coral/plugins/new-workflow.json
+{
+  "pluginid": "9c7f9571-8c70-4c68-b9c4-5d2c81a9c3f5",
+  "name": "new-workflow",
+  "icon": "fa fa-check",
+  "component": "views/components/plugins/new-workflow",
+  "componentname": "new-workflow",
+  "config": {
+    "show": false
+  },
+  "slug": "new-workflow",
+  "sortorder": 0
+}
+```
+
+as well as updating init-workflow.json
+
+```json
+# coral-arches/coral/coral/plugins/init-workflow.json
+{
+  "pluginid": "49507fb0-89c6-47b7-b506-9b2b29a3b8d8",
+  "name": "Workflows",
+  "icon": "fa fa-play-circle",
+  "component": "views/components/plugins/init-workflow",
+  "componentname": "init-workflow",
+  "config": {
+    "unusedArchesWorkflows": [
+      ...
+      {
+        "workflowid": "9c7f9571-8c70-4c68-b9c4-5d2c81a9c3f5",
+        "slug": "new-workflow",
+        "name": "new-workflow",
+        "icon": "fa fa-check",
+        "bgColor": "#8096ba",
+        "circleColor": "#a3b5d4",
+        "desc": "Please provide a description for this workflow"
+      }
+      ...
+    ],
+    "show": true
+  },
+  "slug": "init-workflow",
+  "sortorder": 0
+}
+```
+
+### graph-component-export endpoint
+
+Finding the node/nodegroup/graph id's when making workflows is the most time consuming part.  
+There is now an enpoint which makes this much quicker.
+
+http://localhost:8000/graph-component-export?graph-id=b9e0701e-5463-11e9-b5f5-000d3ab1e588
+
+replace the graph-id with the one you are creating a workflow for.
+
+this will download a json which has all of the cards in a resource model organised how they would be used in a workflow.
+
+![Screenshot from 2023-11-30 16-09-19](https://github.com/flaxandteal/coral-arches/assets/104827559/370a6eb0-3a84-4ac2-bb6e-46c691c0f3f6)
+
+all of the nodes are placed in the hiddenNodes with their names commented. Simply remove the nodes you actually want to render and this will work.

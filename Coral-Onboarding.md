@@ -40,7 +40,7 @@ The other two nodes only allow text.
 ![Screenshot from 2023-11-30 11-00-30](https://github.com/flaxandteal/coral-arches/assets/104827559/4951587a-d5f3-404b-9d4b-de7f078e9a4a)
 
 Since a Resource Model is a collection of these cards it means they control exactly what kinds of data are allowed in a resource of that type.  
-Resources can only have data from one resource model so I like to imagine them as being stored together in their own filing cabinets.
+Resources can only inherit their structure from one resource model so I like to imagine them as being stored together in their own filing cabinets.
 
 ![Screenshot from 2023-11-30 10-47-22](https://github.com/flaxandteal/coral-arches/assets/104827559/85db5af7-e1ca-440e-bdad-54edc4ab7052)
 

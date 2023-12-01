@@ -86,7 +86,7 @@ define([
   'knockout',
   'arches',
   'viewmodels/workflow',
-  'templates/views/components/plugins/default-workflow.htm', // this will work unless you need custom html for a workflow
+  'templates/views/components/plugins/default-workflow.htm', // this will work unless you need custom htm for a workflow
 ], function (ko, arches, Workflow, workflowTemplate) {
   return ko.components.register('archive-catalog-workflow', {
     viewModel: function (params) {
@@ -206,7 +206,7 @@ Then we place however many cards as we need for this step as **componentConfigs*
 
 ```
 
-componentName decides how this card should be rendered.  
+**componentName** decides how this card should be rendered.  
 You can decide on any of the components which are registered to django. (usually either a card or a widget component)
 
 ```
@@ -302,7 +302,7 @@ define([
 ```
 
 **Widgets will only work for one specified datatype so if you try to use a widget on a node of a different datatype you will get rendering errors.**  
-Card components usually have rules on how to render different datatypes but there can still be rendering errors if a card is selected that isn't sutable for the nodes.
+Card components usually have rules on how to render different datatypes but there can still be rendering errors if a card is selected that isn't suitable for the nodes.
 
 default-card is the easiest to use since it essentially means for every widget inside the card render it in the default way.
 
@@ -310,15 +310,16 @@ This default is selected in the graph_designer.
 
 ![widget](https://github.com/flaxandteal/coral-arches/assets/104827559/8b3ea0ff-3bdb-4f93-bedd-b7bc3a2fe84c)
 
-Here we can see the defaults for a node with the string datatype.  
+Here we can see the available defaults for a node with the string datatype.  
 There are different rules for how the widget is rendered and how the user inputs data but the data stored in that tile will always be a string.
 
-tilesManaged decides whether we want the user to be able to fill in 'one' or 'many' tiles. **It is important to note that, in order to use 'many' you must make sure the card is for a nodegroup which has multiple cardinality.**
+**tilesManaged** decides whether we want the user to be able to fill in 'one' or 'many' tiles.  
+**It is important to note that, in order to use 'many' you must make sure the card is for a nodegroup which has multiple cardinality.**
 
 Then within paramaters:
-graphid specifies which resource model this card is associated with.  
-nodegroupid specifies the actual card (collection of nodes) to be rendered.  
-There are also resourceid; tileid; parenttileid paramaters which informs arches of the structure the data are in.
+**graphid** specifies which resource model this card is associated with.  
+**nodegroupid** specifies the actual card (collection of nodes) to be rendered.  
+There are also **resourceid**; **tileid**; **parenttileid** paramaters which informs arches of the structure the data are in.
 
 #### default-card-util
 
@@ -333,7 +334,7 @@ In coral, we have created another commonly used card which inherits from default
       graphid: 'b07cfa6f-894d-11ea-82aa-f875a44e0e11',
       nodegroupid: '145f9615-9ad2-11ea-b4d3-f875a44e0e11',
       /**
-       * hiddenNodes allows us to select the widgets we do not want to render on this occaision
+       * hiddenNodes allows us to select the widgets we do not want to render on this occasion
        */
       hiddenNodes: [
         '145f9619-9ad2-11ea-83ec-f875a44e0e11',
@@ -402,7 +403,7 @@ To do this we created out own CSS override.
 }
 ```
 
-We can then use this as the workflowstepclass paramater.
+We can then use this as the **workflowstepclass** paramater.
 
 ```javascript
   {
@@ -430,6 +431,7 @@ We can then use this as the workflowstepclass paramater.
   },
 ```  
 It's possible we will create more overrides in the same way as development continues.  
+ 
 #### Registering Workflows
 
 Once you've completed the workflow you need to register it before user's can access it.
@@ -497,7 +499,7 @@ djmang plugin update --source coral/plugins/init-workflow.json
 ### Editable Workflows
 
 Since HED have processes which span for months or potentially years, they need to be able to re-enter workflows.  
-This is not a core functionality in Arches. Arches treats workflows as individual processes so 'create new licence' and 'edit existing licence' or 'add correspondence record' would be seperate workflows acting on the same resource. HED felt this would be confusing and wanted a main workflow for the entire process and we have had to implement a custom way of achieving this.
+This is not a core functionality in Arches. Arches treats workflows as individual processes so 'create new licence' and 'edit existing licence' or 'add correspondence record' would be separate workflows acting on the same resource. HED felt this would be confusing and wanted a main workflow for the entire process and we have had to implement a custom way of achieving this.
 
 The typical process for a workflow is as follows:
 -1 A workflow is prepared for the user, selecting the cards needed from any resource model required.
@@ -660,9 +662,9 @@ There are a number of useful scripts which will help to speed up your productivi
 
 ### cli util
 
-this provides a list of useful alias's to speed up setting up, rebuilding the webpack, making local changes to the arches_1 container and finding uuid's
+this provides a list of useful aliases to speed up setting up, rebuilding the webpack, making local changes to the arches_1 container and finding uuid's
 
-```
+```bash
 # coral-arches/cli_util.sh
 alias rbwebpack="rm -f log && docker exec -ti coral-arches_arches_1 /bin/sh -c '. ../ENV/bin/activate; cd coral; DJANGO_MODE=DEV NODE_PATH=./media/node_modules NODE_OPTIONS=--max_old_space_size=8192 node --inspect ./media/node_modules/.bin/webpack --config webpack/webpack.config.dev.js'"
 alias rbwebpacklog="rm -f log && docker exec -ti coral-arches_arches_1 /bin/sh -c '. ../ENV/bin/activate; cd coral; DJANGO_MODE=DEV NODE_PATH=./media/node_modules NODE_OPTIONS=--max_old_space_size=8192 node --inspect ./media/node_modules/.bin/webpack --config webpack/webpack.config.dev.js' 2>&1 > log"
@@ -723,7 +725,7 @@ Some of the commonly used djmang commands are:
 - djmang packages -o import_graphs [-s path_to_json_directory_or_file]  
 - djmang packages -o import_reference_data -s 'path_to_rdf_file' [-ow {'overwrite'|'ignore'}] [-st {'stage'|'keep'}]
 
-- djmang coral reload: compares the list of registered components to the files in coral-arches/ it will register files you have which are unregistered and unregister files when it can not find the component
+- djmang coral reload: compares the list of registered components to the files in coral-arches/ it will register files you have which are unregistered and unregister files when it can not find the component in the correct directory
 
 ### scripts/
 
@@ -739,7 +741,7 @@ python3 scripts/generate_new_workflow.py new-workflow
 ```
 
 This very handy python scripts will create the files needed for a workflow and update the init-workflow and edit-workflow steps.  
-The above command will genrate:
+The above command will generate:
 
 ```javascript
 // coral-arches/coral/coral/media/js/views/components/plugins/new-workflow.js

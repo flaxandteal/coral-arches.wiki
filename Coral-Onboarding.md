@@ -138,13 +138,13 @@ this.stepConfig = [
 
 ```
 
-Each step needs a title which will be displayed and a name that identifies it during the workflow logic. The name must be unique within each workflow or else there can be issues with reloading pages and potentially how data gets saved.
+Each step needs a **title** which will be displayed and a **name** that identifies it during the workflow logic. The name must be unique within each workflow or else there can be issues with reloading pages and potentially how data gets saved.
 
-The required paramater dictates whether a user is allowed to move on in the workflow without saving a change during this step.
+The **required** paramater dictates whether a user is allowed to move on in the workflow without saving a change during this step.
 
-Then we place however many cards as we need for this step as componentConfigs in the layoutSections.  
-uniqueInstanceName is the card equivilent to the steps 'name' field. It is used to identify this card within the workflow logic. If you reusue this name you will duplicate one of the cards, even if the other information is different.  
-**This paramater is very important because it's how we ensure data entered in later steps is sent to the correct resource and tile.**
+Then we place however many cards as we need for this step as **componentConfigs** in the **layoutSections**.  
+**uniqueInstanceName** is the card equivilent to the steps '**name**' field. It is used to identify this card within the workflow logic. If you re-use this name you will duplicate one of the cards, even if the other information is different.  
+**The name and uniqueInstanceName parameters are very important because they ensure data entered in later steps is sent to the correct resource and tile.**
 
 ```javascript
 ...

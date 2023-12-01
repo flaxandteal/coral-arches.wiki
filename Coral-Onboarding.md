@@ -8,7 +8,7 @@ Environment Record of Northern Ireland (HERoNI).
 However a lot of data is done using paper forms or with inconsistant data collection methods.
 
 Coral aims to use Arches to collate data in one place for all the teams across the country.  
-Currently, everyone enters data differently and this process is to streamline processes while maintaining shareability of the data.
+Currently, everyone enters data differently and this project is to streamline processes while maintaining shareability of the data.
 
 Phase 1 of Coral was the data intake. This involved uploading and mapping the data.
 

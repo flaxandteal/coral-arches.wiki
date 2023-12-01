@@ -12,10 +12,6 @@ Currently, everyone enters data differently and this project is to streamline pr
 
 Phase 1 of Coral was the data intake. This involved uploading and mapping the data.
 
-Mapping is structuring them. e.g
-
-[Site] ----has location--->[Place]---is identified by---->[SpatialCo-ordinates]
-
 The second phase is to do with their processes to capture their surveys and what type of information they store.
 
 This page aims to provide information for people onboarding to Coral during phase 2.  

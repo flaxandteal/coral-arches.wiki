@@ -33,7 +33,7 @@ $ NODE_OPTIONS=--max_old_space_size=8192 NODE_PATH=./media/node_modules yarn run
 
 Note this command will fail but it will create certain folders and files with your hosts permissions attached. This allows webpack when it is run from the container to access those folders without encountering permissions issues.
 
-Notable files that are created:
+Notable files created:
 
 ```
 webpack-stats.json

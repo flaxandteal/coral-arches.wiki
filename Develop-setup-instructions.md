@@ -1,7 +1,8 @@
-Create a new folder and clone these two projects into the folder:
+Create a new folder and clone these two projects:
 
 ```shell
 mkdir coral
+cd coral
 ```
 
 ```shell

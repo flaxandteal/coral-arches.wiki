@@ -25,12 +25,25 @@ Run the install command for yarn:
 $ NODE_OPTIONS=--max_old_space_size=8192 NODE_PATH=./media/node_modules yarn install -D
 ```
 
+After the install command try running:
+
+```shell
+$ NODE_OPTIONS=--max_old_space_size=8192 NODE_PATH=./media/node_modules yarn run start
+```
+
 Note this command will fail but it will create certain folders and files with your hosts permissions attached. This allows webpack when it is run from the container to access those folders without encountering permissions issues.
 
-Notable files:
+Notable files that are created:
 
-```pgsql
+```
 webpack-stats.json
+```
+
+Once you have setup the `yarn` parts of the project we need to build the new base container based on your local `coral`:
+
+```shell
+$ cd coral-arches
+$ bash scripts/build_project.sh
 ```
 
 This file contains all the lookups/shorthands for finding files that have been compiled by webpack and stored in the static folder for the webpages to find.
@@ -52,11 +65,21 @@ $ {"." or "source"} cli_util.sh
 You'll now have access to the commands within that file and should be able to run:
 
 ```shell
-coralup
+$ coralup
 ```
 
 If all goes well you should be able to visit:
 
-```shell
+```
 http://localhost:8000
 ```
+
+If nothing has loaded or you see a webpack error you might need to run the rebuild command:
+
+```shell
+$ rbwebpack
+```
+
+This command is within the `cli_util.sh` you sourced earlier but might need to source again in a different terminal if docker is running in your `coralup` container. This command only works if the containers are running.
+
+Every time you create or change a JavaScript file a rebuild of webpack will need to happen. Sometimes this happens automatically and other times you need to run `rbwebpack` to build all the JavaScript files. It's also worth noting the location of webpack stats `coral-arches/coral/coral/webpack/webpack-stats.json`. If you have an error in your JavaScript sometimes an error message will output into this file.

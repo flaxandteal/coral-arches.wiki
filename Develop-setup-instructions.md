@@ -39,14 +39,14 @@ Notable files created:
 webpack-stats.json
 ```
 
+This file contains all the lookups/shorthands for finding files that have been compiled by webpack and stored in the static folder for the webpages to find.
+
 Once you have setup the `yarn` parts of the project we need to build the new base container based on your local `coral`:
 
 ```shell
 $ cd coral-arches
 $ bash scripts/build_project.sh
 ```
-
-This file contains all the lookups/shorthands for finding files that have been compiled by webpack and stored in the static folder for the webpages to find.
 
 After these steps your ready to build the database:
 

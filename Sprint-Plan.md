@@ -1,5 +1,3 @@
-# ﻿Sprint Plan
-
 _“A Problem Well Stated is Half Solved.” - Charles Kettering_
 
 

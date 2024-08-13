@@ -1,6 +1,6 @@
 ## Prerequisites 
 
-- Recommended to read `README.git.md` before progressing onto this document.
+- Recommended to read `Committing Standards` before progressing onto this document.
 - Only version up and tag your branch once it is ready to merge. This will prevent version and tag conflicts when attempting to push up the version bump.
 
 ## Correct branch and up to date

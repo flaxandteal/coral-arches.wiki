@@ -3,6 +3,8 @@ This page is about creating users and managing which part's of the site they hav
 ## Creating a new Person
 As admin, we begin by going to the add new resource page for the Person model.
 This can be done by going to the resource manager
+![Screenshot from 2024-10-21 09-50-58](https://github.com/user-attachments/assets/131cd380-430e-41c4-a230-d1c5d233342a)
+
 ![image](https://github.com/user-attachments/assets/b0ec8822-e703-42aa-8fc7-f92f646d5ea7)
 Or by using the quick menu by hovering over the resource manager button.
 ![image](https://github.com/user-attachments/assets/4ca8eab8-10d8-4d1b-b4e5-34df3ab08417)

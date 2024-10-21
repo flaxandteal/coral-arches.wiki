@@ -46,7 +46,7 @@ If the group you're looking for does not yet exist it is easy to set them up.
 Follow the same instructions for getting to the Person's add new resource page but this time select Group  
 ![image](https://github.com/user-attachments/assets/791e5483-2d06-4d0b-b42c-bddbc09efaa8)  
 
-Be sure to name the group.
+Be sure to name the group.  
 The Arches plugin contains a list of all the workflows and other plugins in the application.  
 Any plugins selected here will be visible to users who are members of the group. 
 ![image](https://github.com/user-attachments/assets/de08e94a-ff6b-41ba-89e6-592202ecf6f4)  
@@ -61,7 +61,8 @@ Once again, go to the resource manager and this time select Logical Set.
 ![image](https://github.com/user-attachments/assets/b768b40d-5d97-44fe-a967-0669837205dc)  
 
 Name the set and then you'll need to set the member definition.  
-![image](https://github.com/user-attachments/assets/c39e664b-f4af-4bd7-b600-5f49a0114532)  
+
+![Screenshot from 2024-10-21 10-30-26](https://github.com/user-attachments/assets/5891756a-8633-4723-a82a-d863cb7fb940)  
 
 This text box accepts any search string that works on the search page. 
 Due to this you can use the search page to create these strings or to test them and ensure they are configured correctly for the group.

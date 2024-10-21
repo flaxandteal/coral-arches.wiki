@@ -54,6 +54,8 @@ Any plugins selected here will be visible to users who are members of the group.
 In the permissions tab you can select read, write, execute, and or delete actions to be permitted on any chosen set or logset.  
 ![Screenshot from 2024-10-21 10-22-04](https://github.com/user-attachments/assets/ea04b4a0-1203-4620-b111-dcbbfc67b85e)  
 It's important to give at least read access for any types of resource which are used in dropdowns for their workflows.  
+  
+**TODO: documentation on Global Group**
 
 ## Creating Logsets
 If none of the options for resources are specific enough for the group you're making you are able to define a new logset.  

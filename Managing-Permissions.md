@@ -81,7 +81,13 @@ For example, to create a logset that only influenced consultations that require 
 ![image](https://github.com/user-attachments/assets/048362bb-7be5-4769-bfa3-c6dc02f9eb6c)  
 1. click the advanced tab
 2. in the side panel find the consultation section then the Action node group
-3. in the options that appear set the Action Type node to "equals" and "HM"
+3. in the options that appear set the Action Type node to "equals" and "HM"  
+
+Now an advanced-search-filter will be appended onto the end of the url  
+![image](https://github.com/user-attachments/assets/df221511-4efa-41da-aedf-85eb467a6e06)  
+And this can be added as a member definition  
+![image](https://github.com/user-attachments/assets/d9b52389-0a3b-4f41-b805-14120aedf673)
+
 
 
 

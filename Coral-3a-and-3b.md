@@ -2,7 +2,7 @@ The deadline for 3a and 3b is 31st of March.
 There are 34 stories marked as critical for this deadline.
 ## Epics
 #### Refine Permissions
-A lot of these tasks *should* already be working or just need minor tweaks to the groups. As mentioned in the risks permissions have regularly ended up being more complicated than they should have been.
+A lot of these tasks *should* already be working or just need minor tweaks to the groups. As mentioned in the risks; permissions have regularly ended up being more complicated than they should have been.
 
 ### Integrations with HED systems
 As far as I can tell from the stories there are two main systems that must be integrated with. 
@@ -55,7 +55,7 @@ As far as I've seen so far these changes seem small and achievable.
 		The feature drawing for the map is very much a prototype and would need UX improvements
 		There is definitely time that needs spent here if it is to be completed by March
 		
-	- Farallon will want it made into an arches application, we haven't made any tasks for this
+	- Farallon will want coral to be an arches application on release, we haven't made any tasks for this
 	- Migration tasks
 		So far we have regularly experienced issues promoting on different environments and ensuring changes occur across the board. The stories/tasks to account for these still need developed.
 	- A number of stories that aren't marked as critical might be
@@ -155,5 +155,5 @@ Other Stories with Potential Scope Creep
 #9 (enhanced asset viewer)
 #881 #1169 (pen testing)
 #883 #1165 (data security)
-
+#1790 (Extrados)
 ```

@@ -15,10 +15,15 @@ title: Overview
 ---
 %%{
   init: {
-    'theme': 'base',
-    'themeVariables': {
-      'primaryTextColor': 'black',
-      'background': '#f4f4f4'
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#4C566A",
+    "primaryTextColor": "black",
+    "primaryBorderColor": "#2E3440",
+    "lineColor": "#8FBCBB",
+    "secondaryColor": "#404046",
+    "tertiaryColor": "#404046",
+    "edgeLabelBackground": "#ccccff"
     }
   }
 }%%

@@ -36,12 +36,24 @@ graph LR
  staleResourceData --> identification:::ident
 
  subgraph identification
-  detection_functions[Functions to determine necessary tansformations]:::unstarted
+  compare_nodes:::maybe
+  detection_functions[Other Functions to determine necessary tansformations]:::unstarted
+  compare_nodes --> new_nodes:::data
+  compare_nodes --> deleted_nodes:::data
+  compare_nodes --> datatype_changes:::data
+  datatype_changes --> handle_datatype_changes:::maybe
+  deleted_nodes --> handle_deleted_nodes:::unready
  end
 
+ handle_datatype_changes --> transformations
+ handle_deleted_nodes --> transformations
  identification --> transformations:::trans
 
  subgraph transformations
+  domain_to_concept:::ready
+  concept_to_domain:::ready
+  allow_many:::ready
+  
   data_checker:::unready 
   replace_node:::maybe 
   remove_tile:::ready 
@@ -49,16 +61,13 @@ graph LR
   remove_node:::unready 
   find_node_values:::ready 
   replace_ids:::unstarted
+  more[more data type changes]:::unstarted
  end 
 
  data_checker --> refinedData[Transformed Data]:::data
 
- replace_node --> refinedData[Transformed Data]:::data
- remove_tile --> refinedData[Transformed Data]:::data
- remove_resources --> refinedData[Transformed Data]:::data
- remove_node --> refinedData[Transformed Data]:::data
- find_node_values --> refinedData[Transformed Data]:::data
- replace_ids --> refinedData[Transformed Data]:::data
+ transformations --> refinedData[Transformed Data]:::data
+
 
  refinedData --> import_data[import data]:::arches
  import_data --> result{result}:::meta

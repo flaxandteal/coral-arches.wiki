@@ -62,7 +62,9 @@ graph LR
 
  refinedData --> import_data[import data]:::arches
  import_data --> result{result}:::meta
- result -- error --> staleResourceData
+ result -.error.-> staleResourceData
+ staleResourceData -..-> reverse_migration:::ready
+ reverse_migration -..-> resource_model
  result --  success --> updated_resource_model(((New graph JSON in pkg))):::data
  import_model:::arches --> updated_resource_model
 

@@ -35,7 +35,7 @@ Once the conversion is complete a file called `transformed_MODELNAME.json` will 
 
 Hit enter again and the model change and data transfer will begin
 
-#### Mapping
+### Mapping
 A mapping file can be provided with the `-M` flag:
 ```
 python manage.py migrate_safely -o migrate -m MODEL -M MAPPINGFILE.json

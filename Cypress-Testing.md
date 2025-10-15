@@ -6,7 +6,7 @@ This project contains end-to-end (E2E) tests using [Cypress](https://www.cypress
 
 - Node.js and npm installed
 - Cypress installed (run `npm install cypress` in the project root if not already installed)
-- Coral-Arches application running locally (usually at `localhost:8000`)
+- Coral-Arches application running locally or remotely (usually at `localhost:8000`)
 
 ## Running Tests
 

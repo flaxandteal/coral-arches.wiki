@@ -4,6 +4,10 @@ The working guide for the end-to-end suite in `cypress/`: how to get a local sta
 into a state the specs can actually run against, how to run them, what each spec
 exercises, and the known blockers.
 
+## Guide for Cypress studio
+
+https://www.cypress.io/blog/cypress-studio-a-beginners-guide
+
 ---
 
 ## 1. TL;DR
